@@ -13,7 +13,7 @@ internal fun CommandBuilder<CommandSender>.openCommand() = subcommand(
     executes {
         val (menu, player) = menuAndPlayer()
 
-        player.runOwned {
+        player.runOwned(plugin) {
             sender.sendMessage(
                 plugin.langYml.getMessage(
                     if (menu.open(player)) "opened" else "could-not-open",

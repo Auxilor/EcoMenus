@@ -2,7 +2,6 @@ package com.willfp.ecomenus.menus
 
 import com.willfp.ecomenus.commands.dynamicMenuCommand
 import com.willfp.ecomenus.plugin
-import com.willfp.ecomenus.runOwned
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
@@ -11,6 +10,7 @@ import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.registry.KRegistrable
 import wiki.ecohub.core.scheduler.EcoTask
+import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.openMenu
@@ -69,7 +69,7 @@ class EcoMenu(
         if (refreshEnabled) {
             refreshTask = plugin.scheduler.global().runTimer(refreshInterval, refreshInterval) {
                 for (player in Bukkit.getOnlinePlayers()) {
-                    player.runOwned {
+                    player.runOwned(plugin) {
                         if (player.isOnline && player.openMenu == menu) {
                             menu.refresh(player)
                         }

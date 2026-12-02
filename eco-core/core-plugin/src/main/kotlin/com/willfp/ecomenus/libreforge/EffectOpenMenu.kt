@@ -1,11 +1,12 @@
 package com.willfp.ecomenus.libreforge
 
 import com.willfp.ecomenus.menus.EcoMenus
-import com.willfp.ecomenus.runOwned
+import com.willfp.ecomenus.plugin
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.modules.menus.openMenu
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
@@ -35,7 +36,7 @@ object EffectOpenMenu : Effect<NoCompileData>("open_menu") {
 
         val menu = EcoMenus[config.getString("menu")] ?: return false
 
-        player.runOwned {
+        player.runOwned(plugin) {
             menu.forceOpen(player, player.openMenu)
         }
 

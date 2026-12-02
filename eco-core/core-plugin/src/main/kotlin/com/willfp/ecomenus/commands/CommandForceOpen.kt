@@ -12,7 +12,7 @@ internal fun CommandBuilder<CommandSender>.forceOpenCommand() = subcommand(
     executes {
         val (menu, player) = menuAndPlayer()
 
-        player.runOwned {
+        player.runOwned(plugin) {
             menu.forceOpen(player)
             reply("opened", "player" to PlayerUtils.getSavedDisplayName(player), "menu" to menu.id)
         }
