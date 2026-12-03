@@ -64,6 +64,16 @@ class ConfigurableSlot(
         }
 
         item.clone().fast().apply {
+            if (config.has("name")) {
+                setDisplayName(
+                    config.getFormattedString(
+                        "name", placeholderContext(
+                            player = player
+                        )
+                    )
+                )
+            }
+
             if (config.has("lore")) {
                 setLore(
                     config.getFormattedStrings(

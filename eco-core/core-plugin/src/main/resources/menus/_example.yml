@@ -38,19 +38,27 @@ refresh:
 # Options for the page arrows
 # If on the first page, the backwards arrow will not be shown,
 # and if on the last page, the forwards arrow will not be shown,
-# unless item-inactive is configured, in which case it shows that instead.
+# unless item.inactive is configured, in which case it shows that instead.
 # %page% and %max_page% can be used in the item names.
 forwards-arrow:
-  item: arrow name:"&fNext Page"
-  item-inactive: gray_dye name:"&7Next Page"
+  item:
+    active: arrow
+    inactive: gray_dye
+  name:
+    active: "&fNext Page"
+    inactive: "&7Next Page"
   enabled: true
   location:
     row: 6
     column: 8
 
 backwards-arrow:
-  item: arrow name:"&fPrevious Page"
-  item-inactive: gray_dye name:"&7Previous Page"
+  item:
+    active: arrow
+    inactive: gray_dye
+  name:
+    active: "&fPrevious Page"
+    inactive: "&7Previous Page"
   enabled: true
   location:
     row: 6
@@ -101,7 +109,8 @@ pages:
         - "211101112"
 
 slots:
-  - item: barrier name:"&cClose" # Item lookup: https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system
+  - item: barrier # Item lookup: https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system
+    name: "&cClose" # (Optional) The name of the slot item.
     lore: [ ] # (Optional) The lore of the slot item.
     location: # The location of the item in the GUI
       row: 6
@@ -116,7 +125,8 @@ slots:
     shift-left-click: []
     shift-right-click: []
 
-  - item: player_head head:%player% name:"&f%player%"
+  - item: player_head head:%player%
+    name: "&f%player%"
     location:
       row: 1
       column: 5
