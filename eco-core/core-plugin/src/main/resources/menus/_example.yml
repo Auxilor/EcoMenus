@@ -11,9 +11,6 @@ title: "Example GUI (%page%/%max_page%)"
 # (Optional) The command to open the GUI, if not set, there will be no command.
 command: examplemenu
 
-# The size of the GUI, between 1 and 6
-rows: 6
-
 # Read https://hub.auxilor.io/wiki/libreforge/configuring-a-condition
 # The conditions required to open the GUI
 conditions: [ ]
@@ -79,7 +76,7 @@ pages:
       # And then a pattern to use those materials.
 
       # The pattern is the rows in the GUI
-      # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+      # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
       # A zero represents nothing
       # A 1 represents the first material
       # A 2 represents the second material
