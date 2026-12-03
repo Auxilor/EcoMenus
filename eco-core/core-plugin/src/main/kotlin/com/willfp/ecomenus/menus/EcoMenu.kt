@@ -13,6 +13,7 @@ import wiki.ecohub.core.scheduler.EcoTask
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.modules.menus.menu.Menu
+import wiki.ecohub.modules.menus.menu.popPreviousMenu
 import wiki.ecohub.modules.menus.openMenu
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions
@@ -107,7 +108,7 @@ class EcoMenu(
         // new menu, so player.openMenu != menu. Skip the auto-back in that case.
         val openMenu = player.openMenu
         if (openMenu != null && openMenu != menu) return
-        val prev = menu.previousMenus[player].popOrNull()
+        val prev = menu.popPreviousMenu(player)
         if (prev == null || prev == menu) {
             closeEffects?.trigger(player.toDispatcher())
             return

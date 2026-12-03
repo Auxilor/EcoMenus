@@ -11,15 +11,10 @@ import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.menus.menu.menuStateVar
+import wiki.ecohub.modules.menus.menu.popPreviousMenu
+import wiki.ecohub.modules.menus.menu.pushPreviousMenu
 import wiki.ecohub.modules.menus.page.PageChanger
 import wiki.ecohub.modules.menus.setMask
-import java.util.Stack
-
-val Menu.previousMenus by menuStateVar<Stack<Menu>>("previous-menu", Stack())
-
-fun <T> Stack<T>.popOrNull(): T? =
-    if (this.empty()) null else this.pop()
 
 fun Menu.open(
     player: Player,
@@ -28,15 +23,12 @@ fun Menu.open(
     this.open(player)
     if (from != null) {
         // getState reads from the now-current RenderedInventory for this menu.
-        // If null, create and store a new Stack so we never mutate the shared default instance.
-        val stack = this.getState<Stack<Menu>>(player, "previous-menu")
-            ?: Stack<Menu>().also { this.setState(player, "previous-menu", it) }
-        stack.push(from)
+        this.pushPreviousMenu(player, from)
     }
 }
 
 fun Menu.close(player: Player) =
-    this.previousMenus[player].popOrNull()?.open(player) ?: player.closeInventory()
+    this.popPreviousMenu(player)?.open(player) ?: player.closeInventory()
 
 fun buildMenu(plugin: EcoPlugin, menu: EcoMenu, config: Config): Menu {
     val pageConfigs = config.getSubsections("pages")

@@ -1,10 +1,10 @@
 package com.willfp.ecomenus.libreforge
 
-import com.willfp.ecomenus.menus.previousMenus
 import com.willfp.ecomenus.plugin
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.game.entity.runOwned
+import wiki.ecohub.modules.menus.menu.clearPreviousMenus
 import wiki.ecohub.modules.menus.openMenu
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
@@ -24,7 +24,7 @@ object EffectResetPreviousMenu : Effect<NoCompileData>("reset_previous_menu") {
         val player = data.player ?: return false
 
         player.runOwned(plugin) {
-            player.openMenu?.previousMenus?.get(player)?.clear()
+            player.openMenu?.clearPreviousMenus(player)
         }
 
         return true
