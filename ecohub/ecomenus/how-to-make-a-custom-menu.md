@@ -59,13 +59,15 @@ close-effects: [ ] # Effects that run when the menu closes
 
 # === Page arrows: navigation between pages ===
 forwards-arrow:
-  item: arrow name:"&fNext Page" # The arrow item; hidden automatically on the last page
+  item: arrow # The arrow item; hidden automatically on the last page
+  name: "&fNext Page"
   enabled: true
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow # Hidden automatically on the first page
+  name: "&fPrevious Page"
   enabled: true
   location:
     row: 6
@@ -88,7 +90,8 @@ pages:
 
 # === Slots: the clickable items ===
 slots:
-  - item: barrier name:"&cClose"
+  - item: barrier
+    name: "&cClose"
     location:
       row: 6
       column: 5
@@ -141,18 +144,34 @@ The forwards and backwards arrows move the player between pages.
 
 ```yaml
 forwards-arrow:
-  item: arrow name:"&fNext Page" # Hidden automatically on the last page
+  item: arrow # Hidden automatically on the last page
+  name: "&fNext Page"
   enabled: true # Set false to remove this arrow entirely
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow # Hidden automatically on the first page
+  name: "&fPrevious Page"
   enabled: true
   location:
     row: 6
     column: 2
 ```
+
+To show a greyed-out arrow on the first or last page instead of hiding it, give the arrow an inactive state:
+
+```yaml
+forwards-arrow:
+  item:
+    active: arrow
+    inactive: gray_dye # Shown on the last page
+  name:
+    active: "&fNext Page"
+    inactive: "&7Next Page"
+```
+
+The older form, with the name inline in the lookup string (`item: arrow name:"&fNext Page"`) and `item-inactive`, still works.
 
 ### Pages and masks
 
@@ -184,7 +203,8 @@ A slot is a positioned item with optional conditions and per-click effects.
 
 ```yaml
 slots:
-  - item: barrier name:"&cClose" # Resolved through the Item Lookup System
+  - item: barrier # Resolved through the Item Lookup System
+    name: "&cClose" # Optional; the item name
     lore: [ ] # Optional; extra lore lines added under the item
     location:
       row: 6
@@ -203,11 +223,14 @@ slots:
           menu: another_menu
 ```
 
+A name inline in the lookup string (`item: barrier name:"&cClose"`) still works; when both are set, the `name` key wins.
+
 To show the same slot in several places, add a `locations` list. Each entry takes a `row` and `column`, and `page` and `layer` still come from `location`:
 
 ```yaml
 slots:
-  - item: barrier name:"&cClose"
+  - item: barrier
+    name: "&cClose"
     location:
       page: 1
     locations:
