@@ -9,6 +9,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.popPreviousMenu
@@ -52,7 +53,7 @@ fun buildMenu(plugin: EcoPlugin, menu: EcoMenu, config: Config): Menu {
 
     val pageChangeSound = PlayableSound.create(config.getSubsection("page-change-sound"))
 
-    return menu(config.getInt("rows")) {
+    return menu(config.getGUIRows()) {
         setTitle(config.getFormattedString("title"))
 
         allowChangingHeldItem()
