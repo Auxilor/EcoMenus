@@ -1,41 +1,84 @@
 package com.willfp.ecomenus
 
-import com.willfp.eco.core.bstats.EcoMetricsChart
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecomenus.commands.CommandEcoMenus
-import com.willfp.ecomenus.libreforge.EffectOpenMenu
-import com.willfp.ecomenus.libreforge.EffectResetPreviousMenu
-import com.willfp.ecomenus.menus.EcoMenus
-import com.willfp.libreforge.effects.Effects
-import com.willfp.libreforge.loader.LibreforgePlugin
-import com.willfp.libreforge.loader.configs.ConfigCategory
+import com.willfp.ecomenus.api.EcoMenusApi
+import com.willfp.ecomenus.commands.ecoMenusCommand
+import com.willfp.ecomenus.core.api.EcoMenusServices
+import com.willfp.ecomenus.core.error.LoadReport
+import com.willfp.ecomenus.core.event.BukkitEventDispatcher
+import com.willfp.ecomenus.core.registry.CategoryOptions
+import com.willfp.ecomenus.core.registry.ConfigDrivenRegistry
+import com.willfp.ecomenus.libreforge.LibreforgeRegistrations
+import com.willfp.ecomenus.menus.integration.MenuCommands
+import com.willfp.ecomenus.menus.integration.MenuLoader
+import com.willfp.ecomenus.menus.service.LoadedMenu
+import com.willfp.ecomenus.menus.service.MenuNavigationApiService
+import com.willfp.ecomenus.menus.service.MenuNavigationService
+import com.willfp.ecomenus.menus.service.MenuService
+import com.willfp.ecomenus.menus.ui.MenuRefreshes
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.provider.metrics.EcoMetricsChart
 
-internal lateinit var plugin: EcoMenusPlugin
-    private set
+/** Composition root: wiring only. */
+class EcoMenusPlugin : EcoPlugin() {
+    private val report = LoadReport().apply { quiet = true }
 
-class EcoMenusPlugin : LibreforgePlugin() {
-    init {
-        plugin = this
-    }
+    private val navigation = MenuNavigationService(this, BukkitEventDispatcher)
+
+    private val menuRegistry = ConfigDrivenRegistry<LoadedMenu>(
+        id = "menu",
+        directory = "menus",
+        displayName = "menus",
+        loader = MenuLoader(navigation),
+        report = report,
+        options = CategoryOptions(onBeforeReload = ::disposeMenus)
+    )
+    private val menus = MenuService(menuRegistry)
+
+    private val menuCommands = MenuCommands(this, navigation)
+    private val refreshes = MenuRefreshes(this)
+
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(
+        menuRegistry
+    )
 
     override fun handleEnable() {
-        Effects.register(EffectOpenMenu)
-        Effects.register(EffectResetPreviousMenu)
-    }
+        LibreforgeRegistrations(this, menus, navigation).register()
 
-    override fun loadPluginCommands(): List<PluginCommand> {
-        return listOf(
-            CommandEcoMenus
+        server.servicesManager.register(
+            EcoMenusApi::class.java,
+            EcoMenusServices(menus, MenuNavigationApiService(menus, navigation)),
+            this,
+            ServicePriority.Normal
         )
     }
 
-    override fun loadConfigCategories(): List<ConfigCategory> {
-        return listOf(
-            EcoMenus
-        )
+    override fun handleReload() {
+        menuCommands.register(menus.getMenus())
+        refreshes.start(menus.getMenus())
+
+        if (!report.quiet) {
+            logger.info(report.summary())
+        }
+        report.reset()
     }
+
+    override fun handleAfterLoad() {
+        report.quiet = false
+    }
+
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoMenusCommand(menus, navigation)
+    )
 
     override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_menus") { EcoMenus.values().size }
+        EcoMetricsChart.SingleLine("total_menus") { menus.getMenus().size }
     )
+
+    private fun disposeMenus() {
+        menuCommands.unregisterAll()
+        refreshes.stop()
+    }
 }

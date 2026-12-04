@@ -1,24 +1,19 @@
 package com.willfp.ecomenus.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecomenus.plugin
-import org.bukkit.command.CommandSender
+import com.willfp.ecomenus.menus.service.MenuNavigationService
+import com.willfp.ecomenus.menus.service.MenuService
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoMenus : PluginCommand(
-    plugin,
-    "ecomenus",
-    "ecomenus.command.ecomenus",
-    false
-) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandOpen)
-            .addSubcommand(CommandForceOpen)
-    }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
-        )
-    }
+internal fun EcoPlugin.ecoMenusCommand(
+    menus: MenuService,
+    navigation: MenuNavigationService
+) = command(name = "ecomenus", permission = "ecomenus.command.ecomenus") {
+    reloadSubcommand(
+        "ecomenus.command.reload",
+        "count" to { menus.getMenus().size }
+    )
+    openCommand(menus, navigation)
+    forceOpenCommand(menus, navigation)
 }
