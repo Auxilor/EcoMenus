@@ -1,4 +1,4 @@
-package com.willfp.ecomenus.components
+package com.willfp.ecomenus.menus.ui
 
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.ClickType

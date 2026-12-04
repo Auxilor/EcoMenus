@@ -1,7 +1,7 @@
 package com.willfp.ecomenus.libreforge
 
-import com.willfp.ecomenus.plugin
 import wiki.ecohub.config.Config
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.modules.menus.menu.clearPreviousMenus
@@ -10,7 +10,9 @@ import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object EffectResetPreviousMenu : Effect<NoCompileData>("reset_previous_menu") {
+class EffectResetPreviousMenu(
+    private val plugin: EcoPlugin
+) : Effect<NoCompileData>("reset_previous_menu") {
     override val description = "Clears the player's history of previously opened menus, so the back button " +
         "will no longer return to them."
 
