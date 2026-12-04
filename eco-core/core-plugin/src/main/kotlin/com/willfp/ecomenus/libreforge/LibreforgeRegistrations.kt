@@ -13,6 +13,6 @@ class LibreforgeRegistrations(
 ) {
     fun register() {
         Effects.register(EffectOpenMenu(plugin, menus, navigation))
-        Effects.register(EffectResetPreviousMenu(plugin))
+        Effects.register(EffectResetPreviousMenu(plugin, navigation))
     }
 }

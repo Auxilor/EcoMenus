@@ -18,8 +18,9 @@ internal fun CommandBuilder<CommandSender>.forceOpenCommand(
         val (menu, player) = menuAndPlayer(menus)
 
         player.runOwned(plugin) {
-            navigation.forceOpen(player, menu)
-            reply("opened", "player" to PlayerUtils.getSavedDisplayName(player), "menu" to menu.id)
+            if (navigation.forceOpen(player, menu)) {
+                reply("opened", "player" to PlayerUtils.getSavedDisplayName(player), "menu" to menu.id)
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 package com.willfp.ecomenus.menus.ui
 
 import com.willfp.ecomenus.core.lifecycle.LifecycleManager
+import com.willfp.ecomenus.menus.model.ticks
 import com.willfp.ecomenus.menus.service.LoadedMenu
 import wiki.ecohub.core.plugin.EcoPlugin
 

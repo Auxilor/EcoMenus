@@ -4,12 +4,14 @@ import com.willfp.ecomenus.api.EcoMenusApi
 import com.willfp.ecomenus.commands.ecoMenusCommand
 import com.willfp.ecomenus.core.api.EcoMenusServices
 import com.willfp.ecomenus.core.error.LoadReport
+import com.willfp.ecomenus.core.event.BukkitEventDispatcher
 import com.willfp.ecomenus.core.registry.CategoryOptions
 import com.willfp.ecomenus.core.registry.ConfigDrivenRegistry
 import com.willfp.ecomenus.libreforge.LibreforgeRegistrations
 import com.willfp.ecomenus.menus.integration.MenuCommands
 import com.willfp.ecomenus.menus.integration.MenuLoader
 import com.willfp.ecomenus.menus.service.LoadedMenu
+import com.willfp.ecomenus.menus.service.MenuNavigationApiService
 import com.willfp.ecomenus.menus.service.MenuNavigationService
 import com.willfp.ecomenus.menus.service.MenuService
 import com.willfp.ecomenus.menus.ui.MenuRefreshes
@@ -23,7 +25,7 @@ import wiki.ecohub.provider.metrics.EcoMetricsChart
 class EcoMenusPlugin : EcoPlugin() {
     private val report = LoadReport().apply { quiet = true }
 
-    private val navigation = MenuNavigationService(this)
+    private val navigation = MenuNavigationService(this, BukkitEventDispatcher)
 
     private val menuRegistry = ConfigDrivenRegistry<LoadedMenu>(
         id = "menu",
@@ -47,7 +49,7 @@ class EcoMenusPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoMenusApi::class.java,
-            EcoMenusServices(menus),
+            EcoMenusServices(menus, MenuNavigationApiService(menus, navigation)),
             this,
             ServicePriority.Normal
         )
