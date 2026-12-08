@@ -9,7 +9,7 @@ A **menu** is a config-driven GUI that players open with a command or another me
 
 1. Open the `menus/` folder inside your EcoMenus config folder.
 2. Copy `_example.yml` to a new file and name it after your menu, e.g. `store.yml`. The file name is the menu's ID.
-3. Set the `title`, `rows`, and (optionally) a `command` to open it.
+3. Set the `title` and (optionally) a `command` to open it. The menu has one row for each line of a page's mask `pattern`.
 4. Lay out your background in `pages` and add your clickable items to `slots`.
 5. Run `/ecomenus reload` to load the menu.
 6. Open it with `/ecomenus open <menu> <player>` (or your `command:` value) and confirm the GUI appears with your items.
@@ -44,7 +44,6 @@ Here is a complete menu with every part in place:
 # === Menu info: title, command, size, refresh ===
 title: "Store Menu" # The GUI title shown to the player
 command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
 
 refresh: # Optional; re-renders the menu for viewers on a timer
   enabled: false
@@ -102,12 +101,11 @@ slots:
 
 ### Menu info
 
-The top of the file sets the title, size, and how the player gets in.
+The top of the file sets the title and how the player gets in. The size comes from the mask `pattern`: one row for each line.
 
 ```yaml
 title: "Store Menu" # The GUI title shown to the player
 command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
 
 refresh: # Optional; re-renders the menu for viewers on a timer
   enabled: false
