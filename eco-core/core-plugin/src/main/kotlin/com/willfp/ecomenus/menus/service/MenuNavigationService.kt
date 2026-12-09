@@ -9,7 +9,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.clearPreviousMenus
 import wiki.ecohub.modules.menus.menu.popPreviousMenu
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 
 /** Opens menus, and goes back to the previous menu when one closes. */
 class MenuNavigationService(

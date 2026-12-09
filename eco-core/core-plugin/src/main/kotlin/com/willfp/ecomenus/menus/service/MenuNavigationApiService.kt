@@ -3,7 +3,7 @@ package com.willfp.ecomenus.menus.service
 import com.willfp.ecomenus.api.menu.EcoMenu
 import com.willfp.ecomenus.api.navigation.MenuNavigationManager
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 
 /** The navigation API: resolves API menus to loaded ones, then hands over to [MenuNavigationService]. */
 class MenuNavigationApiService(

@@ -8,7 +8,7 @@ import wiki.ecohub.config.arguments
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.NoCompileData
 import wiki.ecohub.game.entity.runOwned
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

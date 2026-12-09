@@ -4,14 +4,14 @@ import com.willfp.ecomenus.core.error.LoadContext
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
 import wiki.ecohub.game.sound.PlayableSound
-import wiki.ecohub.modules.menus.addPage
-import wiki.ecohub.modules.menus.addPageChanger
-import wiki.ecohub.modules.menus.getGUIRows
-import wiki.ecohub.modules.menus.menu
+import wiki.ecohub.modules.menus.helper.addPage
+import wiki.ecohub.modules.menus.helper.addPageChanger
+import wiki.ecohub.modules.menus.helper.getGUIRows
+import wiki.ecohub.modules.menus.helper.menu
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.MenuBuilder
 import wiki.ecohub.modules.menus.page.PageChanger
-import wiki.ecohub.modules.menus.setMask
+import wiki.ecohub.modules.menus.helper.setMask
 
 /** Builds a menu's GUI from its config. */
 object MenuGui {

@@ -17,8 +17,8 @@ import com.willfp.ecomenus.menus.service.MenuEffects
 import com.willfp.ecomenus.menus.service.MenuNavigationService
 import com.willfp.ecomenus.menus.ui.MenuGui
 import wiki.ecohub.config.Config
-import wiki.ecohub.modules.menus.getGUIRows
-import wiki.ecohub.modules.menus.getSlotLocations
+import wiki.ecohub.modules.menus.helper.getGUIRows
+import wiki.ecohub.modules.menus.helper.getSlotLocations
 import wiki.ecohub.modules.menus.menu.MenuLayer
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions

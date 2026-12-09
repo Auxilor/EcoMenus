@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import wiki.ecohub.modules.menus.openMenu
+import wiki.ecohub.modules.menus.helper.openMenu
 
 class MenuNavigationApiServiceTest {
     private val player = mockk<Player>(relaxed = true)
@@ -27,13 +27,13 @@ class MenuNavigationApiServiceTest {
 
     @BeforeEach
     fun openMenus() {
-        mockkStatic("wiki.ecohub.modules.menus.PlayerMenusKt")
+        mockkStatic("wiki.ecohub.modules.menus.helper.PlayerMenusKt")
         every { player.openMenu } returns shop.gui
     }
 
     @AfterEach
     fun release() {
-        unmockkStatic("wiki.ecohub.modules.menus.PlayerMenusKt")
+        unmockkStatic("wiki.ecohub.modules.menus.helper.PlayerMenusKt")
     }
 
     @Test
