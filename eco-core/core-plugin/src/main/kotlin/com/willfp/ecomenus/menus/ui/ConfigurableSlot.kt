@@ -28,7 +28,7 @@ import wiki.ecohub.ui.text.translatePlaceholders
 
 class ConfigurableSlot(
     baseContext: ViolationContext,
-    private val config: Config
+    config: Config
 ) : PositionedComponent {
     override val locations: List<SlotLocation> = config.getSlotLocations()
 
@@ -38,7 +38,7 @@ class ConfigurableSlot(
 
     override val layer: Int = config["location.layer"] as? Int? ?: MenuLayer.MIDDLE
 
-    private val context = baseContext.with("slot at row ${row}, column $column, page $page")
+    private val context = baseContext.with("slot at row ${row}, column $column, page ${page ?: "none"}")
 
     private val conditions = Conditions.compile(
         config.getSubsections("conditions"),
@@ -90,7 +90,7 @@ class ConfigurableSlot(
         }.unwrap()
     }) {
         for (clickType in ClickType.entries) {
-            val section = "${clickType.name.lowercase().replace("_", "-")}-click"
+            val section = "${clickType.name.lowercase().replace(oldValue = "_", newValue = "-")}-click"
 
             val effects = Effects.compileChain(
                 config.getSubsections(section),
@@ -118,7 +118,7 @@ class ConfigurableSlot(
         try {
             builder.addComponent(this)
         } catch (_: Exception) {
-            context.log(ConfigViolation("location", "Invalid location!"))
+            context.log(ConfigViolation(param = "location", message = "Invalid location!"))
         }
     }
 }
