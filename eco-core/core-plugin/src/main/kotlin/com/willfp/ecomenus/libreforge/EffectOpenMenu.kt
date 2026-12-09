@@ -28,8 +28,8 @@ class EffectOpenMenu(
 
     override val arguments = arguments {
         require(
-            "menu",
-            "You must specify the menu ID!",
+            name = "menu",
+            message = "You must specify the menu ID!",
             description = "The ID of the menu to open for the player.",
             type = ArgType.STRING,
             example = "shop"
@@ -39,12 +39,14 @@ class EffectOpenMenu(
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
 
-        val menu = menus.getMenu(config.getString("menu")) ?: return false
+        val menu = menus.getMenu(config.getString("menu"))
 
-        player.runOwned(plugin) {
-            navigation.forceOpen(player, menu, player.openMenu)
+        if (menu != null) {
+            player.runOwned(plugin) {
+                navigation.forceOpen(player, menu, player.openMenu)
+            }
         }
 
-        return true
+        return menu != null
     }
 }

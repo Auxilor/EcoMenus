@@ -39,10 +39,12 @@ class MenuNavigationService(
         player.openMenu?.clearPreviousMenus(player)
     }
 
+    /**
+     * If another eco menu is being force-opened, this close was triggered by explicit
+     * navigation (e.g. open_menu effect). forceRenderedInventory already points to the
+     * new menu, so player.openMenu != menu. Skip the auto-back in that case.
+     */
     fun handleClose(player: Player, menu: LoadedMenu) {
-        // If another eco menu is being force-opened, this close was triggered by explicit
-        // navigation (e.g. open_menu effect). forceRenderedInventory already points to the
-        // new menu, so player.openMenu != menu. Skip the auto-back in that case.
         val openMenu = player.openMenu
         if (openMenu != null && openMenu != menu.gui) return
         events.dispatch(PlayerMenuCloseEvent(player, menu))
