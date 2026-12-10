@@ -4,6 +4,7 @@ import com.willfp.ecomenus.api.event.PlayerMenuOpenEvent
 import com.willfp.ecomenus.api.menu.EcoMenu
 import org.bukkit.entity.Player
 
+/** Opens menus for players and tracks the menus they came from. */
 interface MenuNavigationManager {
     /** If [player] meets [menu]'s conditions. */
     fun canOpen(player: Player, menu: EcoMenu): Boolean

@@ -8,6 +8,7 @@ import org.bukkit.event.HandlerList
 
 /** A player is about to open a menu, after its conditions passed or were skipped. Cancelling keeps it closed. */
 class PlayerMenuOpenEvent(
+    /** The player. */
     val player: Player,
     override val menu: EcoMenu,
 
@@ -24,7 +25,9 @@ class PlayerMenuOpenEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }
