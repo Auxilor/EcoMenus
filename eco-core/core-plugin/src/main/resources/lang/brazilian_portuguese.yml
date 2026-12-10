@@ -1,0 +1,25 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#AA96DA&lEcoMenus &8» &f"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser usado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %count% menus carregados."
+
+  invalid-player: "&cJogador inválido!"
+  invalid-menu: "&cMenu inválido!"
+  opened: "&a%menu%&r aberto para &a%player%&r!"
+  could-not-open: "&a%player%&r não cumpre as condições para abrir &a%menu%&r!"
