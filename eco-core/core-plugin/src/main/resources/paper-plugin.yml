@@ -1,6 +1,6 @@
 name: ${pluginName}
 version: "${version}"
-main: com.willfp.ecomenus.EcoMenusPlugin
+main: wiki.ecohub.ecomenus.EcoMenusPlugin
 api-version: "1.21"
 folia-supported: true
 
