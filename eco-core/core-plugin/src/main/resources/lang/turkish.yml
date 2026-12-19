@@ -1,0 +1,25 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#AA96DA&lEcoMenus &8» &f"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% menü yüklendi."
+
+  invalid-player: "&cGeçersiz oyuncu!"
+  invalid-menu: "&cGeçersiz menü!"
+  opened: "&a%player%&r için &a%menu%&r açıldı!"
+  could-not-open: "&a%player%&r, &a%menu%&r menüsünü açma koşullarını karşılamıyor!"

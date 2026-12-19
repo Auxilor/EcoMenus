@@ -9,7 +9,7 @@ A **menu** is a config-driven GUI that players open with a command or another me
 
 1. Open the `menus/` folder inside your EcoMenus config folder.
 2. Copy `_example.yml` to a new file and name it after your menu, e.g. `store.yml`. The file name is the menu's ID.
-3. Set the `title`, `rows`, and (optionally) a `command` to open it.
+3. Set the `title` and (optionally) a `command` to open it. The menu has one row for each line of a page's mask `pattern`.
 4. Lay out your background in `pages` and add your clickable items to `slots`.
 5. Run `/ecomenus reload` to load the menu.
 6. Open it with `/ecomenus open <menu> <player>` (or your `command:` value) and confirm the GUI appears with your items.
@@ -44,7 +44,6 @@ Here is a complete menu with every part in place:
 # === Menu info: title, command, size, refresh ===
 title: "Store Menu" # The GUI title shown to the player
 command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
 
 refresh: # Optional; re-renders the menu for viewers on a timer
   enabled: false
@@ -59,13 +58,15 @@ close-effects: [ ] # Effects that run when the menu closes
 
 # === Page arrows: navigation between pages ===
 forwards-arrow:
-  item: arrow name:"&fNext Page" # The arrow item; hidden automatically on the last page
+  item: arrow # The arrow item; hidden automatically on the last page
+  name: "&fNext Page"
   enabled: true
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow # Hidden automatically on the first page
+  name: "&fPrevious Page"
   enabled: true
   location:
     row: 6
@@ -88,7 +89,8 @@ pages:
 
 # === Slots: the clickable items ===
 slots:
-  - item: barrier name:"&cClose"
+  - item: barrier
+    name: "&cClose"
     location:
       row: 6
       column: 5
@@ -99,12 +101,11 @@ slots:
 
 ### Menu info
 
-The top of the file sets the title, size, and how the player gets in.
+The top of the file sets the title and how the player gets in. The size comes from the mask `pattern`: one row for each line.
 
 ```yaml
 title: "Store Menu" # The GUI title shown to the player
 command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
 
 refresh: # Optional; re-renders the menu for viewers on a timer
   enabled: false
@@ -141,18 +142,34 @@ The forwards and backwards arrows move the player between pages.
 
 ```yaml
 forwards-arrow:
-  item: arrow name:"&fNext Page" # Hidden automatically on the last page
+  item: arrow # Hidden automatically on the last page
+  name: "&fNext Page"
   enabled: true # Set false to remove this arrow entirely
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow # Hidden automatically on the first page
+  name: "&fPrevious Page"
   enabled: true
   location:
     row: 6
     column: 2
 ```
+
+To show a greyed-out arrow on the first or last page instead of hiding it, give the arrow an inactive state:
+
+```yaml
+forwards-arrow:
+  item:
+    active: arrow
+    inactive: gray_dye # Shown on the last page
+  name:
+    active: "&fNext Page"
+    inactive: "&7Next Page"
+```
+
+The older form, with the name inline in the lookup string (`item: arrow name:"&fNext Page"`) and `item-inactive`, still works.
 
 ### Pages and masks
 
@@ -184,7 +201,8 @@ A slot is a positioned item with optional conditions and per-click effects.
 
 ```yaml
 slots:
-  - item: barrier name:"&cClose" # Resolved through the Item Lookup System
+  - item: barrier # Resolved through the Item Lookup System
+    name: "&cClose" # Optional; the item name
     lore: [ ] # Optional; extra lore lines added under the item
     location:
       row: 6
@@ -203,11 +221,14 @@ slots:
           menu: another_menu
 ```
 
+A name inline in the lookup string (`item: barrier name:"&cClose"`) still works; when both are set, the `name` key wins.
+
 To show the same slot in several places, add a `locations` list. Each entry takes a `row` and `column`, and `page` and `layer` still come from `location`:
 
 ```yaml
 slots:
-  - item: barrier name:"&cClose"
+  - item: barrier
+    name: "&cClose"
     location:
       page: 1
     locations:
