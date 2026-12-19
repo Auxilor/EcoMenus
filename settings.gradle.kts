@@ -3,7 +3,7 @@ pluginManagement {
         gradlePluginPortal()
         mavenLocal()
         maven("https://repo.jpenilla.xyz/snapshots/")
-        maven("https://repo.auxilor.io/repository/maven-public/")
+        maven("https://ecohub.wiki/maven/api/")
     }
 }
 
