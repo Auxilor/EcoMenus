@@ -21,3 +21,4 @@ The shipped file is intentionally empty. All behaviour lives in your menu files 
 
 - **Build a menu:** [How to Make a Custom Menu](how-to-make-a-custom-menu) for the per-menu config.
 - **Commands:** [Commands and Permissions](commands-and-permissions) for opening menus and permission nodes.
+- **Defaults:** the shipped config.yml lives [here](https://github.com/Auxilor/EcoMenus/blob/master/eco-core/core-plugin/src/main/resources/config.yml).

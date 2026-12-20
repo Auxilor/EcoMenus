@@ -3,7 +3,7 @@ title: "How to Make a Custom Menu"
 sidebar_position: 1
 ---
 
-A **menu** is a config-driven GUI that players open with a command or another menu. Each menu file defines its **pages**, the **slots** (clickable items) on them, and the **effects** that run when a slot is clicked or the menu opens and closes. This page builds one from scratch and then breaks down every part.
+A **menu** is a config-driven GUI that players open with a command or another menu. Each menu file defines its **pages**, the **slots** (clickable items) on them, and the **effects** that run when a slot is clicked or the menu opens and closes. This page covers making one from scratch.
 
 ## Quick start
 
@@ -42,30 +42,32 @@ Here is a complete menu with every part in place:
 
 ```yaml
 # === Menu info: title, command, size, refresh ===
-title: "Store Menu" # The GUI title shown to the player
-command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
+title: "Store Menu" # The GUI title shown to the player.
+command: store # Optional. Registers /store to open this menu, omit for no command.
+rows: 6 # Number of rows in the GUI, between 1 and 6.
 
-refresh: # Optional; re-renders the menu for viewers on a timer
+refresh: # Optional. Re-renders the menu for viewers on a timer.
   enabled: false
-  interval: 20 # Refresh interval in ticks (20 ticks = 1 second), minimum 1
+  interval: 20 # Refresh interval in ticks (20 ticks = 1 second), minimum 1.
 
 # === Open and close: conditions and effects ===
-conditions: [ ] # Conditions the player must meet to open the menu
-cannot-open-messages: # Sent when the open conditions are not met
+conditions: [ ] # Conditions the player must meet to open the menu.
+cannot-open-messages: # Sent when the open conditions are not met.
   - "&cYou cannot open this menu!"
-open-effects: [ ] # Effects that run when the menu opens
-close-effects: [ ] # Effects that run when the menu closes
+open-effects: [ ] # Effects that run when the menu opens.
+close-effects: [ ] # Effects that run when the menu closes.
 
 # === Page arrows: navigation between pages ===
 forwards-arrow:
-  item: arrow name:"&fNext Page" # The arrow item; hidden automatically on the last page
+  item: arrow name:"&fNext Page" # The arrow item.
+  item-inactive: gray_dye name:"&7Next Page" # Optional. Shown on the last page. Leave it out to hide the arrow instead.
   enabled: true
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow name:"&fPrevious Page"
+  item-inactive: gray_dye name:"&7Previous Page" # Optional. Shown on the first page.
   enabled: true
   location:
     row: 6
@@ -75,10 +77,10 @@ backwards-arrow:
 pages:
   - page: 1
     mask:
-      items: # Each pattern digit maps to a material here (1 = first, 2 = second)
+      items: # Each pattern digit maps to a material here (1 = first, 2 = second).
         - gray_stained_glass_pane
         - black_stained_glass_pane
-      pattern: # One line per row, each exactly 9 characters; 0 means empty
+      pattern: # One line per row, each exactly 9 characters. 0 means empty.
         - "211101112"
         - "211111112"
         - "210000012"
@@ -102,13 +104,13 @@ slots:
 The top of the file sets the title, size, and how the player gets in.
 
 ```yaml
-title: "Store Menu" # The GUI title shown to the player
-command: store # Optional; registers /store to open this menu, omit for no command
-rows: 6 # Number of rows in the GUI, between 1 and 6
+title: "Store Menu" # The GUI title shown to the player.
+command: store # Optional. Registers /store to open this menu, omit for no command.
+rows: 6 # Number of rows in the GUI, between 1 and 6.
 
-refresh: # Optional; re-renders the menu for viewers on a timer
+refresh: # Optional. Re-renders the menu for viewers on a timer.
   enabled: false
-  interval: 20 # Refresh interval in ticks (20 ticks = 1 second), minimum 1
+  interval: 20 # Refresh interval in ticks (20 ticks = 1 second), minimum 1.
 ```
 
 Enable `refresh` when slot items change while the menu is open (e.g. a balance display), so viewers see updates without reopening.
@@ -118,15 +120,17 @@ Enable `refresh` when slot items change while the menu is open (e.g. a balance d
 Gate who can open the menu, and run effects when it opens or closes.
 
 ```yaml
-conditions: [ ] # Conditions the player must meet to open the menu
-cannot-open-messages: # Sent when the open conditions are not met
+conditions: [ ] # Conditions the player must meet to open the menu.
+cannot-open-messages: # Sent when the open conditions are not met.
   - "&cYou cannot open this menu!"
-open-effects: # Run once when the menu opens
+open-effects: # Run once when the menu opens.
   - id: send_message
     args:
       message: "&aOpened the store"
-close-effects: [ ] # Run once when the menu closes
+close-effects: [ ] # Run once when the menu closes.
 ```
+
+When a menu was opened from another menu with `open_menu`, closing it reopens that menu instead, and `close-effects` do not run. They run when the player closes a menu with no previous menu to return to.
 
 :::danger Effects are their own system
 Effects, conditions, and chains are a shared libreforge system, documented in full elsewhere:
@@ -141,18 +145,27 @@ The forwards and backwards arrows move the player between pages.
 
 ```yaml
 forwards-arrow:
-  item: arrow name:"&fNext Page" # Hidden automatically on the last page
-  enabled: true # Set false to remove this arrow entirely
+  item: arrow name:"&fNext Page" # The arrow item.
+  item-inactive: gray_dye name:"&7Next Page" # Optional. Shown on the last page. Leave it out to hide the arrow instead.
+  enabled: true # Set false to remove this arrow entirely.
   location:
     row: 6
     column: 8
 backwards-arrow:
-  item: arrow name:"&fPrevious Page" # Hidden automatically on the first page
+  item: arrow name:"&fPrevious Page"
+  item-inactive: gray_dye name:"&7Previous Page" # Optional. Shown on the first page.
   enabled: true
   location:
     row: 6
     column: 2
+page-change-sound: # Optional. The sound played when changing pages. Leave it out for no sound.
+  enabled: true
+  sound: ui.button.click
+  pitch: 1.0
+  volume: 1.0
 ```
+
+`%page%` and `%max_page%` work in the arrow item names.
 
 ### Pages and masks
 
@@ -160,12 +173,12 @@ Each page has a **mask**: a list of materials and a pattern that paints them ont
 
 ```yaml
 pages:
-  - page: 1 # The page number
+  - page: 1 # The page number.
     mask:
-      items: # Pattern digit 1 = first material, 2 = second, up to 9
+      items: # Pattern digit 1 = first material, 2 = second, up to 9.
         - gray_stained_glass_pane
         - black_stained_glass_pane
-      pattern: # One line per row, each exactly 9 characters; 0 leaves the slot empty
+      pattern: # One line per row, each exactly 9 characters. 0 leaves the slot empty.
         - "211101112"
         - "211111112"
         - "210000012"
@@ -184,21 +197,21 @@ A slot is a positioned item with optional conditions and per-click effects.
 
 ```yaml
 slots:
-  - item: barrier name:"&cClose" # Resolved through the Item Lookup System
-    lore: [ ] # Optional; extra lore lines added under the item
+  - item: barrier name:"&cClose" # Resolved through the Item Lookup System.
+    lore: [ ] # Optional. Replaces the item's lore, and supports placeholders.
     location:
       row: 6
       column: 5
-      page: 1 # Optional; omit to place the slot on every page
-      layer: 2 # Optional; higher layers render on top, so stacked slots can swap by condition
-    conditions: [ ] # Conditions required for the slot to show and be clickable
-    show-if-not-met: false # If true, the item still shows when conditions fail, but is unclickable
+      page: 1 # Optional. Omit to place the slot on every page.
+      layer: 2 # Optional. Higher layers render on top, so stacked slots can swap by condition. Defaults to the middle layer.
+    conditions: [ ] # Conditions required for the slot to show and be clickable.
+    show-if-not-met: false # If true, the item still shows when conditions fail, but is unclickable, with the conditions' not-met lines added to its lore.
     left-click:
       - id: close_inventory
     right-click: [ ]
     shift-left-click: [ ]
     shift-right-click:
-      - id: open_menu # An EcoMenus effect; opens another menu and remembers this one
+      - id: open_menu # An EcoMenus effect. Opens another menu and remembers this one.
         args:
           menu: another_menu
 ```
@@ -221,7 +234,9 @@ slots:
 
 The page arrows accept the same `locations` list beside their `location`.
 
-Each slot supports four click handlers, each running its own effects:
+Slot `item` strings can contain placeholders, resolved for each player, e.g. `player_head head:%player%`. The page arrows sit on the top layer, so a slot covers an arrow only with an explicit `layer`.
+
+Each slot supports a click handler for each click type, each running its own effects. The common ones:
 
 | Action | Runs when |
 | --- | --- |
@@ -230,11 +245,20 @@ Each slot supports four click handlers, each running its own effects:
 | **`shift-left-click`** | The item is shift + left-clicked. |
 | **`shift-right-click`** | The item is shift + right-clicked. |
 
+Any other Bukkit click type works the same way, written in lowercase with hyphens and ending in `-click`, e.g. `middle-click`, `double-click`, `drop-click`, `number-key-click` or `swap-offhand-click`.
+
 :::info Menu navigation effects
-EcoMenus adds two effects for linking menus: `open_menu` (opens a menu by ID and pushes the current one onto the back stack, so closing returns to it) and `reset_previous_menu` (clears that back stack). Use them in any click handler.
+EcoMenus adds two effects for linking menus: `open_menu` (opens a menu by ID and pushes the current one onto the back stack, so closing returns to it) and `reset_previous_menu` (clears that back stack). Use them in any click handler. `open_menu` opens the target menu even if the player does not meet its `conditions`.
 :::
 
 With your slots in place the menu is complete, so reload and open it to test. If something is off, the common causes are below.
+
+## Internal placeholders
+
+| Placeholder | What it returns |
+| --- | --- |
+| `%page%` | The current page, in the `title` and the arrow item names |
+| `%max_page%` | The number of pages, in the `title` and the arrow item names |
 
 :::tip Troubleshooting
 - **Menu won't load after a reload?** The file name is the ID, so check it is all lowercase letters, numbers, and underscores, and that the YAML is valid.
