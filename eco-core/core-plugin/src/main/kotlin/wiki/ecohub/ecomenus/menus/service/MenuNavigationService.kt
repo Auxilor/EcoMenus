@@ -53,7 +53,7 @@ class MenuNavigationService(
             menu.effects.runClose(player)
             return
         }
-        plugin.scheduler.on(player).runLater(1) {
+        plugin.scheduler.onEntity(player).runLater(1) {
             prev.open(player)
         }
     }
