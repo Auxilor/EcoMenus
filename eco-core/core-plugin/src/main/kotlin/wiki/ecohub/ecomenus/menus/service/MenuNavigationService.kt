@@ -4,11 +4,13 @@ import wiki.ecohub.ecomenus.api.event.PlayerMenuCloseEvent
 import wiki.ecohub.ecomenus.api.event.PlayerMenuOpenEvent
 import wiki.ecohub.ecomenus.core.event.EventDispatcher
 import wiki.ecohub.ecomenus.menus.ui.open
+import wiki.ecohub.ecomenus.menus.ui.openWithHistory
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.Menu
 import wiki.ecohub.modules.menus.menu.clearPreviousMenus
 import wiki.ecohub.modules.menus.menu.popPreviousMenu
+import wiki.ecohub.modules.menus.menu.previousMenus
 import wiki.ecohub.modules.menus.helper.openMenu
 
 /** Opens menus, and goes back to the previous menu when one closes. */
@@ -53,8 +55,9 @@ class MenuNavigationService(
             menu.effects.runClose(player)
             return
         }
+        val history = menu.gui.previousMenus(player).toList()
         plugin.scheduler.onEntity(player).runLater(1) {
-            prev.open(player)
+            prev.openWithHistory(player, history)
         }
     }
 
