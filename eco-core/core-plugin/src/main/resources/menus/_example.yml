@@ -11,7 +11,7 @@ title: "Example GUI (%page%/%max_page%)"
 # (Optional) The command to open the GUI, if not set, there will be no command.
 command: examplemenu
 
-# Read https://hub.auxilor.io/wiki/libreforge/configuring-a-condition
+# Read https://ecohub.wiki/wiki/eco/configuring-a-condition
 # The conditions required to open the GUI
 conditions: [ ]
 
@@ -19,7 +19,7 @@ conditions: [ ]
 cannot-open-messages:
   - "&cYou cannot open this menu!"
 
-# Read https://hub.auxilor.io/wiki/libreforge/configuring-an-effect
+# Read https://ecohub.wiki/wiki/eco/configuring-an-effect
 # Effects to run when the GUI is opened
 open-effects: [ ]
 
@@ -106,7 +106,7 @@ pages:
         - "211101112"
 
 slots:
-  - item: barrier # Item lookup: https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system
+  - item: barrier # Item lookup: https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system
     name: "&cClose" # (Optional) The name of the slot item.
     lore: [ ] # (Optional) The lore of the slot item.
     location: # The location of the item in the GUI
