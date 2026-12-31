@@ -1,9 +1,9 @@
-package wiki.ecohub.ecomenus.libreforge
+package wiki.ecohub.ecomenus.effectssystem
 
-import wiki.ecohub.ecomenus.menus.service.MenuNavigationService
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecomenus.menus.service.MenuNavigationService
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData

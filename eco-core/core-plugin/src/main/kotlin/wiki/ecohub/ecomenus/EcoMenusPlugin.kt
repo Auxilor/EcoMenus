@@ -1,5 +1,9 @@
 package wiki.ecohub.ecomenus
 
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecomenus.api.EcoMenusApi
 import wiki.ecohub.ecomenus.commands.ecoMenusCommand
 import wiki.ecohub.ecomenus.core.api.EcoMenusServices
@@ -7,7 +11,7 @@ import wiki.ecohub.ecomenus.core.error.LoadReport
 import wiki.ecohub.ecomenus.core.event.BukkitEventDispatcher
 import wiki.ecohub.ecomenus.core.registry.CategoryOptions
 import wiki.ecohub.ecomenus.core.registry.ConfigDrivenRegistry
-import wiki.ecohub.ecomenus.libreforge.LibreforgeRegistrations
+import wiki.ecohub.ecomenus.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecomenus.menus.integration.MenuCommands
 import wiki.ecohub.ecomenus.menus.integration.MenuLoader
 import wiki.ecohub.ecomenus.menus.service.LoadedMenu
@@ -15,10 +19,6 @@ import wiki.ecohub.ecomenus.menus.service.MenuNavigationApiService
 import wiki.ecohub.ecomenus.menus.service.MenuNavigationService
 import wiki.ecohub.ecomenus.menus.service.MenuService
 import wiki.ecohub.ecomenus.menus.ui.MenuRefreshes
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 
 /** Composition root: wiring only. */
@@ -45,7 +45,7 @@ class EcoMenusPlugin : EcoPlugin() {
     )
 
     override fun handleEnable() {
-        LibreforgeRegistrations(this, menus, navigation).register()
+        EffectsSystemRegistrations(this, menus, navigation).register()
 
         server.servicesManager.register(
             EcoMenusApi::class.java,
