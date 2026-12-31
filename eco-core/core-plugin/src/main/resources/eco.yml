@@ -1,10 +1,6 @@
-environment:
-  - name: libreforge version
-    value: ${libreforgeVersion}
-
 options:
+  ecohub-id: ecomenus
   bstats-id: 31230
-  resource-id: 0
   color: "&#AA96DA"
   uses-reflective-reload: false
   eco-api-version: ${ecoApiVersion}
