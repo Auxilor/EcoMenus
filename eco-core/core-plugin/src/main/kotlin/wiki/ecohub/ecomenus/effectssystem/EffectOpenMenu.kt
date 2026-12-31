@@ -1,12 +1,12 @@
-package wiki.ecohub.ecomenus.libreforge
+package wiki.ecohub.ecomenus.effectssystem
 
-import wiki.ecohub.ecomenus.menus.service.MenuNavigationService
-import wiki.ecohub.ecomenus.menus.service.MenuService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecomenus.menus.service.MenuNavigationService
+import wiki.ecohub.ecomenus.menus.service.MenuService
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.modules.menus.helper.openMenu
 import wiki.ecohub.rules.effect.Effect
