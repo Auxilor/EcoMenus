@@ -132,7 +132,7 @@ close-effects: [ ] # Run once when the menu closes.
 When a menu was opened from another menu with `open_menu`, closing it reopens that menu instead, and `close-effects` do not run. They run when the player closes a menu with no previous menu to return to.
 
 :::danger Effects are their own system
-Effects, conditions, and chains are a shared libreforge system, documented in full elsewhere:
+Effects, conditions, and chains are part of the shared effects system, documented in full elsewhere:
 
 - [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
 - [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
